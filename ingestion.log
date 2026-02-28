@@ -1,0 +1,60 @@
+2026-02-28 14:18:43,152 - __main__ - INFO - ============================================================
+2026-02-28 14:18:43,153 - __main__ - INFO - INGESTION PIPELINE — AI Launch Integration Advisor
+2026-02-28 14:18:43,154 - __main__ - INFO - ============================================================
+2026-02-28 14:18:43,181 - data_loader - INFO - Found 4 PDF file(s) in C:\MY PROJECTS\AIGNITE 3.0\one_data collection
+2026-02-28 14:18:43,225 - data_loader - INFO - Processing: 10-soa-integration-launch-deployment-2024.pdf (22 pages)
+2026-02-28 14:18:43,366 - data_loader - INFO - Successfully loaded 10-soa-integration-launch-deployment-2024.pdf
+2026-02-28 14:18:43,372 - data_loader - INFO - Processing: TOR-2014-02199.pdf (70 pages)
+2026-02-28 14:18:43,591 - data_loader - INFO - Successfully loaded TOR-2014-02199.pdf
+2026-02-28 14:18:43,596 - data_loader - INFO - Processing: launch-services-program-fact-sheet.pdf (3 pages)
+2026-02-28 14:18:43,653 - data_loader - INFO - Successfully loaded launch-services-program-fact-sheet.pdf
+2026-02-28 14:18:43,666 - data_loader - INFO - Processing: lsp_brochure_508.pdf (35 pages)
+2026-02-28 14:18:43,826 - data_loader - INFO - Successfully loaded lsp_brochure_508.pdf
+2026-02-28 14:18:43,827 - data_loader - INFO - Total documents loaded: 130 pages from 4 files
+2026-02-28 14:18:43,827 - __main__ - INFO - Loaded 130 document pages
+2026-02-28 14:18:43,833 - text_chunker - INFO - Created 507 chunks from 130 document pages
+2026-02-28 14:18:43,833 - __main__ - INFO - Created 507 text chunks
+2026-02-28 14:18:43,839 - embedder - INFO - Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-02-28 14:18:43,847 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-02-28 14:18:43,847 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-02-28 14:18:46,620 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:46,699 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:47,065 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:47,169 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:47,475 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:47,579 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:47,986 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:48,091 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+2026-02-28 14:18:48,502 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:48,539 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:48,908 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:49,011 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:49,420 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-02-28 14:18:49,829 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:49,935 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:50,957 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:51,161 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:51,674 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:51,776 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:52,185 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-02-28 14:18:52,444 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-02-28 14:18:52,969 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-28 14:18:53,009 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+2026-02-28 14:18:53,313 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-02-28 14:18:53,339 - embedder - INFO - Embedding model loaded successfully
+2026-02-28 14:18:53,339 - embedder - INFO - Generating embeddings for 507 texts...
+2026-02-28 14:19:12,555 - embedder - INFO - Generated 507 embeddings (dim=384)
+2026-02-28 14:19:12,555 - __main__ - INFO - Generated 507 embeddings
+2026-02-28 14:19:12,955 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2026-02-28 14:19:13,779 - vector_store - INFO - ChromaDB client initialized at: C:\MY PROJECTS\AIGNITE 3.0\vector_store
+2026-02-28 14:19:13,836 - vector_store - INFO - Collection 'nasa_launch_docs' ready — 0 documents
+2026-02-28 14:19:13,839 - vector_store - INFO - Adding 507 documents to collection...
+2026-02-28 14:19:14,395 - vector_store - INFO -   Inserted batch 0–500 (500/507)
+2026-02-28 14:19:14,438 - vector_store - INFO -   Inserted batch 500–507 (507/507)
+2026-02-28 14:19:14,439 - vector_store - INFO - All 507 documents added. Collection now has 507 documents.
+2026-02-28 14:19:14,440 - __main__ - INFO - 
+============================================================
+2026-02-28 14:19:14,444 - __main__ - INFO -    Documents loaded : 130 pages
+2026-02-28 14:19:14,444 - __main__ - INFO -    Chunks created   : 507
+2026-02-28 14:19:14,446 - __main__ - INFO -    Embeddings stored : 507
+2026-02-28 14:19:14,447 - __main__ - INFO - ============================================================

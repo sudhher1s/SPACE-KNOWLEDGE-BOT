@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Astrobot Mission Control Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3c83f6", // Blue accent
+              "primary-dark": "#2563eb",
+              "background-light": "#f5f7f8", // Not used in this dark design but kept for config
+              "background-dark": "#0B0F19", // Deep space navy
+              "glass-border": "rgba(255, 255, 255, 0.1)",
+              "glass-bg": "rgba(20, 25, 35, 0.6)",
+              "glass-active": "rgba(60, 131, 246, 0.15)",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "0.75rem",
+              "xl": "1rem",
+              "2xl": "1.5rem",
+              "full": "9999px"
+            },
+            boxShadow: {
+              "glow": "0 0 20px rgba(60, 131, 246, 0.2)",
+              "inner-light": "inset 0 1px 0 0 rgba(255, 255, 255, 0.05)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282e39; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c83f6; 
+        }
+        
+        .glass-panel {
+            background: rgba(17, 20, 24, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .message-bubble-user {
+            background: linear-gradient(135deg, #3c83f6 0%, #2563eb 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-slate-100 font-display h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-glass-border glass-panel z-20 shrink-0">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px]">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-white text-xl font-bold tracking-tight">ASTROBOT</h1>
+<p class="text-slate-400 text-xs font-mono tracking-wide uppercase">NASA Mission Tutor</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-900/50 border border-emerald-500/30">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+</span>
+<span class="text-emerald-400 text-xs font-bold font-mono tracking-wider">SYSTEM STATUS: ONLINE</span>
+</div>
+<div class="h-9 w-9 rounded-full bg-slate-800 border border-slate-700 overflow-hidden" data-alt="User profile avatar showing astronaut helmet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsGRl7DAnzCD4cTTOTxyZo6jnbBwNoiKUlxSLeg-vLcdX7qdGC-nhBXLNIoVBdtjnlNtRLrtsn7CvlT-UjK6VvUQi5KR-z2Lkxx_J_Bq2CMWztgqcMG95xDG4a5MA-TmtGi-DGBtpZUIYyUE5UIJ2qTvLcYay_1TL86_PEaSnNeErAe-4lVl4U29Tu9C0jjJ07gvI7n8qDqcRF7YMsHX-o-mjoXu5mOhwAhLFnCx8B1qtisEwpO0akde0MiNBV3PqFXUJF5niegg"); background-size: cover; background-position: center;'>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar -->
+<aside class="w-72 flex flex-col border-r border-glass-border glass-panel hidden md:flex shrink-0">
+<div class="p-4 flex flex-col gap-6 h-full overflow-y-auto">
+<!-- Data Sources Section -->
+<div>
+<div class="flex items-center gap-2 mb-3 text-primary px-2">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<h3 class="text-xs font-bold tracking-wider uppercase">Data Sources</h3>
+</div>
+<div class="flex flex-col gap-2">
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[20px]">menu_book</span>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-medium truncate text-slate-200">NASA Systems Eng. Handbook</span>
+<span class="text-[10px] text-emerald-400 font-mono">INDEXED • REV 2</span>
+</div>
+</div>
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[20px]">description</span>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-medium truncate text-slate-200">Mission Operations (NPR 7120.5)</span>
+<span class="text-[10px] text-emerald-400 font-mono">INDEXED • VER 1.4</span>
+</div>
+</div>
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[20px]">folder_open</span>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-medium truncate text-slate-200">Space Flight Human-System Std</span>
+<span class="text-[10px] text-emerald-400 font-mono">INDEXED • VOL 2</span>
+</div>
+</div>
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[20px]">science</span>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-medium truncate text-slate-200">Planetary Protection</span>
+<span class="text-[10px] text-emerald-400 font-mono">INDEXED • NPD 8020.7</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-glass-border w-full"></div>
+<!-- Example Questions -->
+<div>
+<div class="flex items-center gap-2 mb-3 text-primary px-2">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<h3 class="text-xs font-bold tracking-wider uppercase">Example Questions</h3>
+</div>
+<div class="flex flex-col gap-2">
+<button class="text-left p-3 rounded-lg bg-slate-800/40 hover:bg-primary/20 hover:text-white border border-transparent hover:border-primary/30 transition-all text-sm text-slate-300">
+                            What are the phases of the Systems Engineering Lifecycle?
+                        </button>
+<button class="text-left p-3 rounded-lg bg-slate-800/40 hover:bg-primary/20 hover:text-white border border-transparent hover:border-primary/30 transition-all text-sm text-slate-300">
+                            Explain the difference between KDP-A and KDP-B.
+                        </button>
+<button class="text-left p-3 rounded-lg bg-slate-800/40 hover:bg-primary/20 hover:text-white border border-transparent hover:border-primary/30 transition-all text-sm text-slate-300">
+                            What are the requirements for a Class D mission?
+                        </button>
+</div>
+</div>
+<div class="mt-auto">
+<div class="h-px bg-glass-border w-full mb-4"></div>
+<button class="w-full flex items-center justify-center gap-2 p-3 rounded-lg border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span class="text-sm font-medium">Clear Session</span>
+</button>
+<button class="w-full mt-2 flex items-center justify-center gap-2 p-3 rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative h-full">
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 scroll-smooth pb-32">
+<!-- Welcome Message (Bot) -->
+<div class="flex gap-4 max-w-4xl mx-auto">
+<div class="shrink-0 size-10 rounded-full bg-slate-800 border border-primary/30 flex items-center justify-center shadow-glow">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-white">AstroBot</span>
+<span class="text-xs text-slate-500 font-mono">AI TUTOR • 10:42 AM</span>
+</div>
+<div class="p-4 rounded-2xl rounded-tl-none bg-slate-800/60 border border-glass-border text-slate-200 leading-relaxed shadow-sm max-w-2xl">
+<p>Greetings, Cadet. I am AstroBot, your NASA Mission Operations AI Tutor. I have access to the Systems Engineering Handbook, Procedural Requirements, and Safety Standards.</p>
+<br/>
+<p>How can I assist with your mission planning today?</p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-row-reverse gap-4 max-w-4xl mx-auto w-full">
+<div class="shrink-0 size-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center overflow-hidden" data-alt="User avatar showing astronaut helmet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWPa2l4dvGvsCKIbdJKE2S-CYGRoWOO0T4fsWLeowOJREjnUYg07IDvTdZ6jVw074ioQT32xLHATE2iGmUk8nE8FsDLArf9hkc7jUp_UROQpWRbqgbnqYtHqJpJF9UYmgitXCuaA6yX918uDahdraY61M8YVmlANoWOjHWmL-WeFdEMlNKVI8-LNNmHJvmLhAxcRTn7Ydt_hAq_Kg8s4EuFpu-PR48DzxYTvxegwevPEV-ECT8B4Hv_A2zu2Eu3XMzc5OBIQ8M2w"); background-size: cover; background-position: center;'>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500 font-mono">STUDENT • 10:43 AM</span>
+<span class="text-sm font-bold text-white">You</span>
+</div>
+<div class="p-4 rounded-2xl rounded-tr-none message-bubble-user text-white leading-relaxed shadow-lg max-w-2xl">
+<p>What are the primary phases of the Systems Engineering Lifecycle according to the handbook?</p>
+</div>
+</div>
+</div>
+<!-- Bot Response with Sources -->
+<div class="flex gap-4 max-w-4xl mx-auto w-full">
+<div class="shrink-0 size-10 rounded-full bg-slate-800 border border-primary/30 flex items-center justify-center shadow-glow">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<div class="flex flex-col gap-3 w-full max-w-3xl">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-white">AstroBot</span>
+<span class="text-xs text-slate-500 font-mono">AI TUTOR • 10:43 AM</span>
+</div>
+<!-- Main Text Response -->
+<div class="p-5 rounded-2xl rounded-tl-none bg-slate-800/80 border border-glass-border text-slate-200 leading-relaxed shadow-inner-light">
+<p>According to the NASA Systems Engineering Handbook, the project lifecycle is divided into seven distinct phases, categorized from Pre-Phase A through Phase F.</p>
+<ul class="list-disc list-inside mt-3 space-y-1 text-slate-300 pl-2">
+<li><strong class="text-white">Pre-Phase A:</strong> Concept Studies</li>
+<li><strong class="text-white">Phase A:</strong> Concept and Technology Development</li>
+<li><strong class="text-white">Phase B:</strong> Preliminary Design and Technology Completion</li>
+<li><strong class="text-white">Phase C:</strong> Final Design and Fabrication</li>
+<li><strong class="text-white">Phase D:</strong> System Assembly, Integration and Test, Launch</li>
+<li><strong class="text-white">Phase E:</strong> Operations and Sustainment</li>
+<li><strong class="text-white">Phase F:</strong> Closeout</li>
+</ul>
+<p class="mt-3">These phases are grouped into Formulation (Pre-A through B) and Implementation (C through F).</p>
+</div>
+<!-- Source Cards Area -->
+<div class="flex flex-col gap-3 mt-2">
+<span class="text-xs font-bold text-slate-500 tracking-widest uppercase ml-1 flex items-center gap-2">
+<span class="w-2 h-px bg-slate-500"></span> Verified Sources
+                            </span>
+<!-- Source Card 1 -->
+<div class="flex flex-col md:flex-row bg-slate-900/40 border border-primary/20 rounded-xl overflow-hidden hover:border-primary/40 transition-colors group">
+<div class="w-full md:w-32 bg-slate-900 flex items-center justify-center p-4 md:p-0 md:border-r border-primary/20 shrink-0">
+<div class="w-16 h-20 bg-white shadow-lg rounded-sm flex items-center justify-center overflow-hidden relative" data-alt="Miniature document preview of NASA handbook cover">
+<div class="absolute inset-0 bg-slate-200"></div>
+<div class="absolute top-0 left-0 w-full h-4 bg-primary"></div>
+<div class="absolute bottom-2 left-2 right-2 h-[1px] bg-slate-300"></div>
+<div class="absolute bottom-4 left-2 right-2 h-[1px] bg-slate-300"></div>
+<span class="material-symbols-outlined text-slate-400 relative z-10">description</span>
+</div>
+</div>
+<div class="p-4 flex-1 min-w-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="text-primary font-bold text-sm">NASA Systems Engineering Handbook</h4>
+<p class="text-xs text-slate-400">Rev 2 • Section 3.0</p>
+</div>
+<span class="px-2 py-1 rounded bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-700">PG. 24</span>
+</div>
+<div class="bg-black/30 rounded p-3 font-mono text-xs text-slate-300 border-l-2 border-primary">
+                                        "The project life-cycle phases are Pre-Phase A, Phase A, Phase B, Phase C, Phase D, Phase E, and Phase F..."
+                                    </div>
+</div>
+<div class="px-3 flex items-center justify-center border-l border-primary/10 bg-primary/5 cursor-pointer hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary opacity-50 group-hover:opacity-100">chevron_right</span>
+</div>
+</div>
+<!-- Source Card 2 (Visual/Diagram) -->
+<div class="flex flex-col md:flex-row bg-slate-900/40 border border-primary/20 rounded-xl overflow-hidden hover:border-primary/40 transition-colors group">
+<div class="w-full md:w-32 bg-slate-900 md:border-r border-primary/20 shrink-0 relative overflow-hidden" data-alt="Diagram of NASA Project Life Cycle from handbook" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2SGlS0iioOQys23AGCLUBtEdlbi5rFYemuRZGk2_xLhc4SZjj2Ir_WzQBGkzRjqEWF2S9ViPI1Z4rXlHw0MJJPaKSW7hvd7mXi4vMg6XIn2iIcqt9f5sw2QX1q46UcVsqKH8hvMShOJ9JtV3GtXb5MpyXWLwb11xxZ8yOvk8vPhAonGKq0yJRkTwJtNQ0AN4ZMJbPKdJIdJ7eDzjZfRTfdxBIerwTpDlezPuiymdwG6iBvMYQYsf3nNCRHaQ0Z_5IEc-KyuTFcQ"); background-size: cover;'>
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+</div>
+<div class="p-4 flex-1 min-w-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="text-primary font-bold text-sm">Figure 3.0-1</h4>
+<p class="text-xs text-slate-400">NASA Project Life Cycle</p>
+</div>
+<span class="px-2 py-1 rounded bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-700">PG. 25</span>
+</div>
+<p class="text-xs text-slate-400 italic">Visual representation of the flow from Formulation to Implementation, including Key Decision Points (KDPs).</p>
+</div>
+<div class="px-3 flex items-center justify-center border-l border-primary/10 bg-primary/5 cursor-pointer hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary opacity-50 group-hover:opacity-100">open_in_full</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Input Area -->
+<div class="absolute bottom-0 left-0 w-full p-4 md:p-8 bg-gradient-to-t from-background-dark via-background-dark to-transparent z-10 pointer-events-none">
+<div class="max-w-4xl mx-auto pointer-events-auto">
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-purple-600/50 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+<div class="relative flex items-center bg-slate-900 border border-glass-border rounded-2xl shadow-2xl p-2 pr-2">
+<div class="pl-4 pr-2 text-slate-400">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<input class="flex-1 bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-base py-3" placeholder="Ask about NASA Mission Operations..." type="text"/>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Upload Document">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="h-10 px-6 bg-gradient-to-r from-primary to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white rounded-xl font-medium shadow-lg hover:shadow-primary/25 transition-all flex items-center gap-2 group/btn">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="text-center mt-3">
+<p class="text-[10px] text-slate-600 font-mono">ASTROBOT MAY DISPLAY INACCURATE INFO. PLEASE VERIFY WITH OFFICIAL NASA DOCUMENTATION.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
